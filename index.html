@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experimental Labs — Free Calculators for Electronics, Power, Solar & DIY Projects | Experimental Boys</title>
+<meta name="description" content="Free online calculators for students and DIY hobbyists in India: battery life, LED resistor, electricity cost, inverter backup time, solar panel sizing, and project component checklist. No signup, works offline.">
+<meta name="keywords" content="battery life calculator, led resistor calculator, electricity cost calculator india, power consumption calculator, inverter backup time calculator, solar panel calculator india, diy project checklist, arduino components list">
+<meta property="og:title" content="Experimental Labs — Free Tools for Young Experimenters">
+<meta property="og:description" content="Battery life, LED resistor, electricity cost, inverter backup, solar sizing & project checklist calculators. Free, fast, no signup.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://experimentalboys.blogspot.com/p/experimental-labs.html">
+<style>
+:root{--bg:#0f1220;--card:#1a1f35;--accent:#4f8cff;--accent2:#22c58b;--text:#e8ebf5;--muted:#9aa3bf;--warn:#ffb454}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1a2340,#12162b);padding:28px 0;border-bottom:1px solid #2a3150}
+h1{font-size:1.7rem;margin-bottom:6px}
+h1 span{color:var(--accent)}
+.tagline{color:var(--muted);font-size:.95rem}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+nav button{background:var(--card);border:1px solid #2a3150;color:var(--text);padding:9px 16px;border-radius:8px;cursor:pointer;font-size:.9rem;transition:.15s}
+nav button:hover{border-color:var(--accent)}
+nav button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.tool{display:none;background:var(--card);border:1px solid #2a3150;border-radius:12px;padding:22px}
+.tool.active{display:block}
+.tool h2{font-size:1.2rem;margin-bottom:4px}
+.tool p.sub{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.field{flex:1;min-width:140px}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;background:#12162b;border:1px solid #2a3150;color:var(--text);padding:9px 12px;border-radius:8px;font-size:.95rem}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+.result{margin-top:14px;background:#12162b;border-left:3px solid var(--accent2);border-radius:0 8px 8px 0;padding:14px 16px;font-size:1.05rem}
+.result strong{color:var(--accent2);font-size:1.3rem}
+.note{font-size:.8rem;color:var(--muted);margin-top:8px}
+.guide{margin-top:18px;padding-top:16px;border-top:1px solid #2a3150;font-size:.9rem;color:var(--muted)}
+.guide h3{color:var(--text);font-size:1rem;margin:10px 0 6px}
+.guide ul{margin:6px 0 6px 20px}
+.ad-slot{margin:16px 0;border:1px dashed #2a3150;border-radius:8px;padding:10px;text-align:center;color:#5a6484;font-size:.75rem;min-height:90px;display:flex;align-items:center;justify-content:center}
+.ad-slot::before{content:"AdSense slot — paste your ad unit code here (see DEPLOYMENT.md)"}
+.aff{margin-top:14px;background:linear-gradient(135deg,#1f2a1e,#182219);border:1px solid #2e4d2c;border-radius:10px;padding:14px 16px;font-size:.88rem}
+.aff a{color:#7ee08a;font-weight:600;text-decoration:none}
+.aff a:hover{text-decoration:underline}
+.aff .btn{display:inline-block;margin-top:8px;background:#2e7d3a;color:#fff;padding:8px 18px;border-radius:8px;font-weight:600}
+footer{margin:30px 0 20px;text-align:center;color:#5a6484;font-size:.8rem}
+footer a{color:var(--accent);text-decoration:none}
+.checklist-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #222845;font-size:.92rem}
+.checklist-item input[type=checkbox]{width:auto}
+@media(max-width:600px){h1{font-size:1.3rem}.tool{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>⚡ Experimental <span>Labs</span></h1>
+    <p class="tagline">Free calculators for electronics, power, solar & DIY projects — by Experimental Boys. No signup. Works on your phone.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav>
+    <button class="active" data-tool="battery">🔋 Battery Life</button>
+    <button data-tool="led">💡 LED Resistor</button>
+    <button data-tool="cost">⚡ Electricity Cost</button>
+    <button data-tool="inverter">🔌 Inverter Backup</button>
+    <button data-tool="solar">☀️ Solar Panel</button>
+    <button data-tool="checklist">📋 Project Checklist</button>
+  </nav>
+
+  <!-- ============ BATTERY LIFE CALCULATOR ============ -->
+  <section class="tool active" id="battery">
+    <h2>Battery Life Calculator</h2>
+    <p class="sub">How long will your battery last? Enter battery capacity and the current your device draws.</p>
+    <div class="row">
+      <div class="field"><label>Battery capacity (mAh)</label><input type="number" id="bat-cap" value="10000" min="1"></div>
+      <div class="field"><label>Device current draw (mA)</label><input type="number" id="bat-draw" value="500" min="0.1" step="0.1"></div>
+      <div class="field"><label>Efficiency loss (%)</label><input type="number" id="bat-eff" value="15" min="0" max="90"></div>
+    </div>
+    <div class="result" id="bat-result"></div>
+    <p class="note">Real-world battery life is ~10–25% less than the math says, because of voltage conversion losses, heat, and battery aging. The efficiency field above accounts for this.</p>
+    <div class="guide">
+      <h3>Why power bank "mAh" numbers are lies (sort of)</h3>
+      <p>A 20,000 mAh power bank does NOT charge your 5,000 mAh phone 4 times. Here's why: the cells inside store energy at 3.7V, but your phone charges at 5V. Converting 3.7V → 5V loses energy, and the mAh figure is measured at 3.7V.</p>
+      <h3>Real formula</h3>
+      <p>Usable mAh ≈ (Rated mAh × 3.7 × 0.9 efficiency) ÷ 5 ≈ <strong>66% of the label</strong>. So a 20,000 mAh bank really delivers ~13,300 mAh at 5V — about 2.4 full charges for a 5,500 mAh phone.</p>
+      <h3>Buying a power bank? Check for:</h3>
+      <ul>
+        <li>BIS certification (mandatory in India, avoids counterfeit cells)</li>
+        <li>PD (Power Delivery) support if your phone supports fast charging</li>
+        <li>Li-Po over Li-Ion cells for safety and slim form factor</li>
+      </ul>
+      <div class="aff">🔌 <strong>Recommended:</strong> 20000mAh PD power banks from trusted brands start around ₹1,299 on Amazon India.
+        <br><a class="btn" href="https://www.amazon.in/s?k=20000mah+power+bank+PD&tag=experimenta08-21" rel="sponsored nofollow" target="_blank">See power banks on Amazon →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LED RESISTOR CALCULATOR ============ -->
+  <section class="tool" id="led">
+    <h2>LED Resistor Calculator</h2>
+    <p class="sub">Find the exact resistor you need so your LED doesn't burn out. Supports series chains.</p>
+    <div class="row">
+      <div class="field"><label>Supply voltage (V)</label><input type="number" id="led-sup" value="5" min="1" step="0.1"></div>
+      <div class="field"><label>LED forward voltage (V)</label><input type="number" id="led-vf" value="2.0" min="0.5" step="0.1"></div>
+      <div class="field"><label>LED current (mA)</label><input type="number" id="led-ma" value="20" min="1" max="1000"></div>
+      <div class="field"><label>Number of LEDs in series</label><input type="number" id="led-n" value="1" min="1" max="50"></div>
+    </div>
+    <div class="result" id="led-result"></div>
+    <p class="note">Use the next higher standard resistor value. Standard E12 values: 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, 100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820, 1k…</p>
+    <div class="guide">
+      <h3>Common LED forward voltages (cheat sheet)</h3>
+      <ul>
+        <li>Red: 1.8–2.2V · Yellow: 2.0–2.2V · Green: 2.1–2.4V</li>
+        <li>Blue / White: 3.0–3.4V (needs higher supply!)</li>
+        <li>Standard 5mm LEDs: run at 20mA max, 10–15mA is safer and plenty bright</li>
+      </ul>
+      <h3>Why the resistor matters</h3>
+      <p>An LED has almost no internal resistance. Connect it straight to a battery and it pulls unlimited current for a fraction of a second — that "flash" you see is the LED dying. The resistor sets the current: R = (Supply − Vf × N) ÷ I. Never skip it, even for "just a test".</p>
+      <h3>Resistor power rating</h3>
+      <p>Power dissipated = (Supply − Vf×N) × I. If that exceeds 0.25W, use a 0.5W or 1W resistor or it will discolor and eventually crack.</p>
+      <div class="aff">🧰 <strong>Starter kit tip:</strong> A resistor assortment kit + LED pack (₹150–₹300) covers 95% of school and Arduino projects.
+        <br><a class="btn" href="https://www.amazon.in/s?k=resistor+assortment+kit+led+pack+arduino&tag=experimenta08-21" rel="sponsored nofollow" target="_blank">Shop component kits on Amazon →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ELECTRICITY COST CALCULATOR ============ -->
+  <section class="tool" id="cost">
+    <h2>Electricity Cost Calculator (India)</h2>
+    <p class="sub">Find out what each appliance actually costs you per month — and what's silently inflating your bill.</p>
+    <div class="row">
+      <div class="field"><label>Appliance power (Watts)</label><input type="number" id="ec-w" value="1500" min="1"></div>
+      <div class="field"><label>Hours used per day</label><input type="number" id="ec-h" value="8" min="0.1" step="0.1"></div>
+      <div class="field"><label>Days per month</label><input type="number" id="ec-d" value="30" min="1" max="31"></div>
+      <div class="field"><label>Your tariff (₹/unit)</label><input type="number" id="ec-t" value="8" min="1" step="0.1"></div>
+    </div>
+    <div class="result" id="ec-result"></div>
+    <p class="note">1 unit = 1 kWh = 1000 watts running for 1 hour. Check your electricity bill for your exact ₹/unit — Indian tariffs range from ₹3 to ₹12+ depending on state and slab.</p>
+    <div class="guide">
+      <h3>Wattage cheat sheet (typical Indian homes)</h3>
+      <ul>
+        <li>Ceiling fan: 50–80W · LED bulb: 7–12W · CFL: 15–30W (swap them!)</li>
+        <li>1.5-ton AC: 1,400–1,600W · Fridge (5★): ~150W avg · Geyser: 2,000W</li>
+        <li>TV (LED 43"): 80–110W · Laptop: 45–65W · Phone charger: 10–20W</li>
+      </ul>
+      <h3>Why a 5-star rating matters with real numbers</h3>
+      <p>A 5-star 1.5-ton inverter AC uses ~0.75 units/hour vs ~1.1 for a 3-star. At ₹8/unit, 8 hrs/day: that's <strong>₹84/day difference → ₹2,500/month → ₹30,000 over the AC's life</strong>. The star rating IS money.</p>
+      <h3>Hidden power vampires</h3>
+      <ul>
+        <li>Set-top box on standby: 8–15W, 24×7 → ₹200–350/month for a black screen</li>
+        <li>Old phone chargers left plugged in: 1–3W each</li>
+        <li>Geyser without timer: heating water nobody uses</li>
+      </ul>
+      <div class="aff">📊 <strong>Measure it yourself:</strong> A plug-in energy meter shows the real watts of any appliance — the most useful ₹800 a tinkerer can spend.
+        <br><a class="btn" href="https://www.amazon.in/s?k=energy+meter+plug+in+power+consumption&tag=experimenta08-21" rel="sponsored nofollow" target="_blank">See energy meters on Amazon →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INVERTER BACKUP CALCULATOR ============ -->
+  <section class="tool" id="inverter">
+    <h2>Inverter Battery Backup Time Calculator</h2>
+    <p class="sub">How long will your inverter run during a power cut? Enter battery capacity and your load — get the real answer, not the showroom one.</p>
+    <div class="row">
+      <div class="field"><label>Battery capacity (Ah)</label><input type="number" id="inv-ah" value="150" min="1"></div>
+      <div class="field"><label>Battery voltage (V)</label>
+        <select id="inv-v">
+          <option value="12" selected>12V (single battery)</option>
+          <option value="24">24V (2 × 12V in series)</option>
+          <option value="48">48V (4 × 12V in series)</option>
+        </select>
+      </div>
+      <div class="field"><label>Total load (Watts)</label><input type="number" id="inv-w" value="300" min="1"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Battery type</label>
+        <select id="inv-type">
+          <option value="0.8" selected>Lead-acid / tubular (use 80% — deep discharge kills them)</option>
+          <option value="0.9">Lithium (LiFePO4 — can use 90%)</option>
+          <option value="1">Perfect math (no safety margin)</option>
+        </select>
+      </div>
+      <div class="field"><label>Inverter efficiency (%)</label><input type="number" id="inv-eff" value="85" min="50" max="98"></div>
+    </div>
+    <div class="result" id="inv-result"></div>
+    <p class="note">Formula: Backup (hrs) = (Ah × V × DoD × efficiency) ÷ Load watts. Most Indian inverters are 80–90% efficient; cheap modified-sine-wave ones lose more.</p>
+    <div class="guide">
+      <h3>What can you actually run? (150Ah tubular battery, 12V)</h3>
+      <ul>
+        <li><strong>3 fans + 4 LED bulbs + WiFi router (~250W):</strong> ~5.5 hours</li>
+        <li><strong>+ 1 TV (~120W more):</strong> ~3.6 hours</li>
+        <li><strong>Add a fridge (200W, cycles on/off):</strong> cuts it to ~2 hours</li>
+        <li><strong>NEVER run on inverter:</strong> geyser, microwave, iron, AC — they'll drain a 150Ah battery in under 30 minutes and stress it badly</li>
+      </ul>
+      <h3>Why your backup time is less than promised</h3>
+      <p>Shops quote "full capacity" backup. Real life: a tubular battery shouldn't be drained below 20% (it dies within a year if you do), the inverter wastes 15% converting 12V DC to 230V AC, and old batteries hold 70–80% of rated Ah. Multiply those and a "6 hour" battery is a 4 hour battery.</p>
+      <h3>Buying a new battery?</h3>
+      <ul>
+        <li>Tall tubular > flat plate for daily power cuts (longer life, deeper cycles)</li>
+        <li>Lithium (LiFePO4) costs 2× more but lasts 3–4× longer and needs zero maintenance</li>
+        <li>Match the inverter's charge current: a 150Ah battery wants ≥13A charging, or it never fully charges</li>
+      </ul>
+      <div class="aff">🔋 <strong>Upgrade tip:</strong> Tall tubular 150Ah–200Ah batteries from Amaron, Exide and Luminous run ₹11,000–₹16,000 on Amazon India.
+        <br><a class="btn" href="https://www.amazon.in/s?k=tall+tubular+inverter+battery+150ah&tag=experimenta08-21" rel="sponsored nofollow" target="_blank">Compare inverter batteries →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOLAR PANEL SIZING CALCULATOR ============ -->
+  <section class="tool" id="solar">
+    <h2>Solar Panel Size Calculator (India)</h2>
+    <p class="sub">How many watts of solar panel do you need to run your load and charge your battery? Get the panel count, area needed, and a realistic budget.</p>
+    <div class="row">
+      <div class="field"><label>Daily energy need (Wh or units×1000)</label><input type="number" id="so-wh" value="1500" min="10"></div>
+      <div class="field"><label>Peak sun hours (your city)</label><input type="number" id="so-sun" value="4.5" min="2" max="8" step="0.1"></div>
+      <div class="field"><label>System efficiency (%)</label><input type="number" id="so-eff" value="75" min="40" max="95"></div>
+    </div>
+    <div class="result" id="so-result"></div>
+    <div class="row" style="margin-top:14px">
+      <div class="field"><label>Panel wattage you'd buy</label>
+        <select id="so-panel">
+          <option value="100">100W panel (~₹3,500–4,500)</option>
+          <option value="150">150W panel (~₹5,000–6,500)</option>
+          <option value="250" selected>250W panel (~₹7,500–10,000)</option>
+          <option value="375">375W panel (~₹11,000–14,000)</option>
+          <option value="550">550W panel (~₹16,000–20,000)</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="so-panels-result"></div>
+    <p class="note">India gets 4–6 peak sun hours/day (higher in Rajasthan/Gujarat, lower in monsoon months and the Northeast). The 75% default accounts for panel derating, charge controller losses, wiring, and battery round-trip losses.</p>
+    <div class="guide">
+      <h3>Quick reference: what a day of solar can run</h3>
+      <ul>
+        <li><strong>500W of panels (~₹22,000):</strong> 4 fans + 6 bulbs + TV + phone charging daily — a classic "power cut killer" setup</li>
+        <li><strong>1kW (~₹45,000–55,000 with inverter):</strong> above + fridge (with a 1.5kWh battery)</li>
+        <li><strong>3kW grid-tie (~₹1.8L, ₹1.1L after PM Surya Ghar subsidy):</strong> covers most homes' full bill</li>
+      </ul>
+      <h3>Off-grid vs grid-tied — the money question</h3>
+      <p><strong>Off-grid</strong> (panels + battery): you keep power during cuts, but batteries add cost and need replacing every 3–5 years. <strong>Grid-tied</strong> (no battery): cheaper per unit, feeds excess to the grid via net metering, but dies with the grid. In most Indian cities with rare cuts, grid-tie wins on pure maths; off-grid wins in cut-heavy areas and villages.</p>
+      <h3>PM Surya Ghar Muft Bijli Yojana (2025–26)</h3>
+      <p>Government subsidy: up to ₹78,000 for 3kW rooftop solar (₹30,000/kW for first 2kW + ₹18,000 for 3rd kW). Apply at pmsuryaghar.gov.in. This changed the payback period from 8–10 years to ~4–5 years for most homes.</p>
+      <div class="aff">☀️ <strong>Start small:</strong> A 100–250W panel + 20A MPPT controller + 12V battery is the classic hobbyist solar kit — great for learning before committing to a rooftop system.
+        <br><a class="btn" href="https://www.amazon.in/s?k=solar+panel+kit+mppt+controller+battery&tag=experimenta08-21" rel="sponsored nofollow" target="_blank">Browse solar kits on Amazon →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT CHECKLIST GENERATOR ============ -->
+  <section class="tool" id="checklist">
+    <h2>DIY Project Checklist Generator</h2>
+    <p class="sub">Pick your project type and get a complete component + tools list you can print. Nothing forgotten, nothing over-bought.</p>
+    <div class="row">
+      <div class="field">
+        <label>Project type</label>
+        <select id="cl-type">
+          <option value="basic">Basic electronics (LED/switch/battery projects)</option>
+          <option value="arduino">Arduino beginner project</option>
+          <option value="esp">ESP32/ESP8266 IoT project</option>
+          <option value="raspberry">Raspberry Pi project</option>
+          <option value="solder">Soldering & permanent build</option>
+          <option value="solar-hobby">Solar / power project</option>
+        </select>
+      </div>
+      <div class="field" style="max-width:180px;align-self:flex-end">
+        <button onclick="genChecklist()" style="width:100%;background:var(--accent2);border:none;color:#fff;padding:10px;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem">Generate list →</button>
+      </div>
+    </div>
+    <div id="cl-out"></div>
+    <div class="aff">🛒 Every item above is available in budget combo kits on Amazon India — kits are 30–50% cheaper than buying pieces separately.
+      <br><a class="btn" href="https://www.amazon.in/s?k=electronics+components+combo+kit+arduino+esp32&tag=experimenta08-21" rel="sponsored nofollow" target="_blank">Browse combo kits →</a>
+    </div>
+  </section>
+
+  <div class="ad-slot" id="ad-1"></div>
+
+  <footer>
+    Made with ⚡ by <a href="https://experimentalboys.blogspot.com">Experimental Boys</a> ·
+    <a href="https://experimentalboys.blogspot.com">Blog</a> ·
+    All calculators run locally in your browser — no data leaves your device.
+    <br>⚠️ Amazon affiliate disclosure: as an Amazon Associate we earn from qualifying purchases.
+  </footer>
+</div>
+
+<script>
+/* ---------- navigation ---------- */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tool).classList.add('active');
+  };
+});
+
+/* ---------- battery ---------- */
+function calcBattery(){
+  const cap=+document.getElementById('bat-cap').value||0;
+  const draw=+document.getElementById('bat-draw').value||1;
+  const eff=1-((+document.getElementById('bat-eff').value||0)/100);
+  const hours=(cap*eff)/draw;
+  let txt;
+  if(hours<1){ txt=(hours*60).toFixed(0)+' minutes'; }
+  else if(hours<48){ txt=hours.toFixed(1)+' hours'; }
+  else{ txt=(hours/24).toFixed(1)+' days'; }
+  document.getElementById('bat-result').innerHTML=
+    'Your battery will last approximately <strong>'+txt+'</strong>'+
+    ' <span style="font-size:.8rem;color:var(--muted)">(rated math: '+((cap/draw).toFixed(1))+' h — the difference is real-world losses)</span>';
+}
+['bat-cap','bat-draw','bat-eff'].forEach(id=>document.getElementById(id).addEventListener('input',calcBattery));
+calcBattery();
+
+/* ---------- LED ---------- */
+function calcLED(){
+  const sup=+document.getElementById('led-sup').value||0;
+  const vf=+document.getElementById('led-vf').value||0;
+  const ma=+document.getElementById('led-ma').value||20;
+  const n=+document.getElementById('led-n').value||1;
+  const drop=vf*n;
+  const vr=sup-drop;
+  if(vr<=0){
+    document.getElementById('led-result').innerHTML=
+      '<strong style="color:var(--warn)">⚠ Not enough voltage!</strong> You need at least '+drop.toFixed(1)+'V for '+n+' LED(s) at '+vf+'V each, but supply is only '+sup+'V. '+
+      'Fix: use fewer LEDs in series, raise the supply, or wire LEDs in parallel (each with its own resistor).';
+    return;
+  }
+  const r=vr/(ma/1000);
+  const p=vr*(ma/1000);
+  const std=[10,12,15,18,22,27,33,39,47,56,68,82,100,120,150,180,220,270,330,390,470,560,680,820,1000,1200,1500,1800,2200,2700,3300,3900,4700,5600,6800,8200,10000];
+  const next=std.find(v=>v>=r)||Math.ceil(r/1000)*1000;
+  document.getElementById('led-result').innerHTML=
+    'Use a <strong>'+next+' Ω</strong> resistor (calculated minimum: '+r.toFixed(0)+' Ω)'+
+    ' <span style="font-size:.8rem;color:var(--muted)">· resistor dissipates '+p.toFixed(2)+'W → use '+(p>0.2?'a 0.5W or 1W resistor':'a standard ¼W resistor is fine')+'</span>';
+}
+['led-sup','led-vf','led-ma','led-n'].forEach(id=>document.getElementById(id).addEventListener('input',calcLED));
+calcLED();
+
+/* ---------- electricity cost ---------- */
+function calcCost(){
+  const w=+document.getElementById('ec-w').value||0;
+  const h=+document.getElementById('ec-h').value||0;
+  const d=+document.getElementById('ec-d').value||30;
+  const t=+document.getElementById('ec-t').value||0;
+  const kwhMonth=(w/1000)*h*d;
+  const cost=kwhMonth*t;
+  const costDay=(w/1000)*h*t;
+  document.getElementById('ec-result').innerHTML=
+    'This appliance uses <strong>'+kwhMonth.toFixed(1)+' units/month</strong> = <strong>₹'+cost.toFixed(0)+'</strong> per month'+
+    ' <span style="font-size:.8rem;color:var(--muted)">(₹'+costDay.toFixed(1)+'/day · '+(w*h/1000).toFixed(2)+' units/day)</span>';
+}
+['ec-w','ec-h','ec-d','ec-t'].forEach(id=>document.getElementById(id).addEventListener('input',calcCost));
+calcCost();
+
+/* ---------- inverter backup ---------- */
+function calcInverter(){
+  const ah=+document.getElementById('inv-ah').value||0;
+  const v=+document.getElementById('inv-v').value||12;
+  const w=+document.getElementById('inv-w').value||1;
+  const dod=+document.getElementById('inv-type').value||0.8;
+  const eff=(+document.getElementById('inv-eff').value||85)/100;
+  const hours=(ah*v*dod*eff)/w;
+  let txt;
+  if(hours<1){ txt=(hours*60).toFixed(0)+' minutes'; }
+  else if(hours<10){ txt=hours.toFixed(1)+' hours'; }
+  else{ txt=hours.toFixed(1)+' hours'; }
+  const fans=(w/60).toFixed(0);
+  document.getElementById('inv-result').innerHTML=
+    'Your inverter will run a '+w+'W load for approximately <strong>'+txt+'</strong>'+
+    ' <span style="font-size:.8rem;color:var(--muted)">· that\'s ~'+fans+' ceiling fan(s) worth of load</span>';
+}
+['inv-ah','inv-v','inv-w','inv-type','inv-eff'].forEach(id=>document.getElementById(id).addEventListener('input',calcInverter));
+calcInverter();
+
+/* ---------- solar panel sizing ---------- */
+function calcSolar(){
+  const wh=+document.getElementById('so-wh').value||0;
+  const sun=+document.getElementById('so-sun').value||4.5;
+  const eff=(+document.getElementById('so-eff').value||75)/100;
+  const panelW=+document.getElementById('so-panel').value||250;
+  const need=wh/(sun*eff);
+  const count=Math.ceil(need/panelW);
+  const total=count*panelW;
+  const area=(total*0.0065).toFixed(1); /* 1W panel ≈ 0.0065 m² (100W ≈ 0.65 m²) */
+  document.getElementById('so-result').innerHTML=
+    'You need a solar array of about <strong>'+need.toFixed(0)+' W</strong> total capacity'+
+    ' <span style="font-size:.8rem;color:var(--muted)">· needs ~'+area+' m² ('+(area*10.76).toFixed(0)+' sq ft) of roof space</span>';
+  document.getElementById('so-panels-result').innerHTML=
+    'With '+panelW+'W panels: buy <strong>'+count+' × '+panelW+'W panel'+(count>1?'s':'')+'</strong> ('+total+'W array)';
+}
+['so-wh','so-sun','so-eff','so-panel'].forEach(id=>document.getElementById(id).addEventListener('input',calcSolar));
+calcSolar();
+
+/* ---------- checklist ---------- */
+const LISTS={
+  basic:{name:'Basic Electronics Project',items:[
+    ['Breadboard (830 points)','https://www.amazon.in/s?k=breadboard+830+point&tag=experimenta08-21'],
+    ['9V battery + battery clip / AA holder','https://www.amazon.in/s?k=9v+battery+clip+connector&tag=experimenta08-21'],
+    ['LEDs (red, green, blue — 5mm pack)','https://www.amazon.in/s?k=5mm+led+pack+assorted&tag=experimenta08-21'],
+    ['Resistor assortment (100Ω–10kΩ)','https://www.amazon.in/s?k=resistor+assortment+kit&tag=experimenta08-21'],
+    ['Jumper wires (male-male)','https://www.amazon.in/s?k=jumper+wires+male+to+male&tag=experimenta08-21'],
+    ['Push buttons + slide switches','https://www.amazon.in/s?k=push+button+switch+breadboard&tag=experimenta08-21'],
+    ['Multimeter (basic digit one)','https://www.amazon.in/s?k=digital+multimeter+basic&tag=experimenta08-21']
+  ]},
+  arduino:{name:'Arduino Beginner Project',items:[
+    ['Arduino Uno R3 (or clone)','https://www.amazon.in/s?k=arduino+uno+r3&tag=experimenta08-21'],
+    ['USB A-to-B cable','https://www.amazon.in/s?k=usb+type+b+cable+arduino&tag=experimenta08-21'],
+    ['Breadboard + jumper wire set','https://www.amazon.in/s?k=breadboard+jumper+wire+kit&tag=experimenta08-21'],
+    ['Sensor pack (DHT11, LDR, ultrasonic HC-SR04, PIR)','https://www.amazon.in/s?k=arduino+sensor+kit+37+in+1&tag=experimenta08-21'],
+    ['Servo motor SG90 + DC motor','https://www.amazon.in/s?k=sg90+servo+motor+arduino&tag=experimenta08-21'],
+    ['16x2 LCD with I2C module','https://www.amazon.in/s?k=16x2+lcd+i2c+arduino&tag=experimenta08-21'],
+    ['LED + resistor assortment','https://www.amazon.in/s?k=led+resistor+assortment+kit&tag=experimenta08-21']
+  ]},
+  esp:{name:'ESP32/ESP8266 IoT Project',items:[
+    ['ESP32 dev board (WROOM-32)','https://www.amazon.in/s?k=esp32+devkit+wroom+32&tag=experimenta08-21'],
+    ['Micro-USB data cable (not charge-only!)','https://www.amazon.in/s?k=micro+usb+data+cable&tag=experimenta08-21'],
+    ['DHT11/DHT22 temperature-humidity sensor','https://www.amazon.in/s?k=dht22+temperature+sensor&tag=experimenta08-21'],
+    ['Relay module (1 or 4 channel, 5V)','https://www.amazon.in/s?k=relay+module+5v+arduino&tag=experimenta08-21'],
+    ['Breadboard + Dupont wires (f-m, f-f, m-m)','https://www.amazon.in/s?k=dupont+jumper+wire+kit&tag=experimenta08-21'],
+    ['5V power adapter (2A)','https://www.amazon.in/s?k=5v+2a+power+adapter&tag=experimenta08-21'],
+    ['JST connectors + heat-shrink sleeves','https://www.amazon.in/s?k=jst+connector+kit+heat+shrink&tag=experimenta08-21']
+  ]},
+  raspberry:{name:'Raspberry Pi Project',items:[
+    ['Raspberry Pi 4/5 + official PSU','https://www.amazon.in/s?k=raspberry+pi+4+official+power+supply&tag=experimenta08-21'],
+    ['microSD card 32GB+ (A2 class)','https://www.amazon.in/s?k=microsd+card+32gb+a2&tag=experimenta08-21'],
+    ['Micro-HDMI cable','https://www.amazon.in/s?k=micro+hdmi+cable+raspberry+pi&tag=experimenta08-21'],
+    ['Heatsink case (passive)','https://www.amazon.in/s?k=raspberry+pi+4+case+heatsink&tag=experimenta08-21'],
+    ['USB keyboard + mouse','https://www.amazon.in/s?k=compact+usb+keyboard+mouse+combo&tag=experimenta08-21'],
+    ['GPIO reference card / ribbon','https://www.amazon.in/s?k=raspberry+pi+gpio+reference+card&tag=experimenta08-21']
+  ]},
+  solder:{name:'Soldering & Permanent Build',items:[
+    ['25–60W soldering iron with temp control','https://www.amazon.in/s?k=temperature+controlled+soldering+iron&tag=experimenta08-21'],
+    ['60/40 solder wire (0.8mm) + flux','https://www.amazon.in/s?k=solder+wire+0.8mm+flux&tag=experimenta08-21'],
+    ['Soldering stand + sponge / brass tip cleaner','https://www.amazon.in/s?k=soldering+iron+stand+sponge&tag=experimenta08-21'],
+    ['Desoldering pump / wick','https://www.amazon.in/s?k=desoldering+pump+wick&tag=experimenta08-21'],
+    ['Perfboard / PCB + headers','https://www.amazon.in/s?k=perfboard+prototype+pcb&tag=experimenta08-21'],
+    ['Wire stripper + flush cutter','https://www.amazon.in/s?k=wire+stripper+cutter+tool&tag=experimenta08-21'],
+    ['Helping-hands / PCB vise','https://www.amazon.in/s?k=helping+hand+soldering+clamp&tag=experimenta08-21'],
+    ['Safety: fume extractor or fan + eye protection','https://www.amazon.in/s?k=solder+fume+extractor&tag=experimenta08-21']
+  ]},
+  'solar-hobby':{name:'Solar / Power Project',items:[
+    ['Solar panel 100–250W (mono preferred)','https://www.amazon.in/s?k=100w+solar+panel+mono&tag=experimenta08-21'],
+    ['MPPT charge controller (20–30A)','https://www.amazon.in/s?k=mppt+solar+charge+controller+20a&tag=experimenta08-21'],
+    ['12V battery (100Ah+ for real loads)','https://www.amazon.in/s?k=12v+100ah+battery+solar&tag=experimenta08-21'],
+    ['MC4 connectors + solar cable (4mm²)','https://www.amazon.in/s?k=mc4+connector+solar+cable&tag=experimenta08-21'],
+    ['Inverter 12V→230V (pure sine wave, 500W+)','https://www.amazon.in/s?k=pure+sine+wave+inverter+500w&tag=experimenta08-21'],
+    ['DC fuses + breakers (safety!)','https://www.amazon.in/s?k=dc+fuse+solar+breaker&tag=experimenta08-21'],
+    ['Multimeter with DC current range','https://www.amazon.in/s?k=dc+clamp+multimeter&tag=experimenta08-21'],
+    ['Panel mounting brackets / stand','https://www.amazon.in/s?k=solar+panel+mounting+bracket&tag=experimenta08-21']
+  ]}
+};
+function genChecklist(){
+  const k=document.getElementById('cl-type').value;
+  const d=LISTS[k];
+  let html='<h3 style="margin:14px 0 8px;color:var(--accent2)">✅ '+d.name+' — complete list</h3>';
+  d.items.forEach((it,i)=>{
+    html+='<div class="checklist-item"><input type="checkbox" id="cl'+i+'"><label for="cl'+i+'" style="flex:1">'+it[0]+'</label>'+
+      '<a href="'+it[1]+'" target="_blank" rel="sponsored nofollow" style="color:var(--accent);font-size:.8rem;text-decoration:none">price →</a></div>';
+  });
+  html+='<p class="note">Print this (Ctrl+P) or tick items as you buy. Checkboxes reset on reload.</p>';
+  document.getElementById('cl-out').innerHTML=html;
+}
+genChecklist();
+</script>
+</body>
+</html>
