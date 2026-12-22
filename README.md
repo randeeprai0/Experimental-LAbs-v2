@@ -16,3 +16,4 @@ Experimental Labs is a browser-based collection of calculators and planning tool
 Open `index.html` in a modern web browser. The tools can also be hosted on any static web host.
 
 No build step or package installation is required.
+
